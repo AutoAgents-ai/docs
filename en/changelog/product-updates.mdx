@@ -2,6 +2,8 @@
 title: "Product updates"
 description: "New updates and improvements"
 filters:
+  - label: "v2.1.5.0"
+    value: "v2.1.5.0"
   - label: "v2.1.4.0"
     value: "v2.1.4.0"
   - label: "v2.1.3.0"
@@ -81,6 +83,21 @@ filters:
   - label: "v1.8.2.0"
     value: "v1.8.2.0"
 ---
+
+<Update label="November 20 - December 4" tags={["v2.1.5.0"]} rss={{ title: "Agentify v2.1.5.0", description: "Adds multi-channel model access, a channel workbench, and per-use-case model settings. Unifies publishing Skills and custom tools for use in workflows and fixes 3 issues." }}>
+  ## Feature Updates
+
+  - **Multi-channel model access.** Configure multiple channels for the same model, each with its own provider, upstream model, and connection settings. Choose primary/backup failover, round-robin routing, or weighted routing. In failover mode, the platform can automatically switch to a backup channel if a call to the primary fails. Weighted routing lets you preview the expected share of requests for each channel.
+  - **Channel workbench.** Admins can filter channels by status, switch the primary channel, disable individual backup channels, and view model and channel health. Health checks can run on a schedule or on demand. OneAPI channels support request timeouts and custom request headers. Model usage billing records can show the channel that handled each call.
+  - **Model settings by use case.** Choose which models to offer for use cases such as Smart Terminals, Agent orchestration, Skill creation, and assisted form generation. Set a default model and reorder the options for each use case. The default appears first in the model picker. If no model is available for the current use case, users can still choose another model they have permission to use. You can also add models to multiple use cases in one operation.
+  - **Publish Skills and custom tools to use them in workflows.** The former “Enable in Workflow” action is now part of the publishing process. When publish approval is enabled in centralized mode, a resource must be approved before it can be added to a workflow. After unpublishing, workflows that already reference the resource can continue running. New references can be added once the resource is published again. During upgrade, existing workflow enablement states are migrated to the corresponding publishing states.
+
+  ## Bug Fixes
+
+  - Fixed an issue that prevented scrolling in the terminal observability log table.
+  - Fixed an issue that caused the same answer to appear more than once when exporting an Agent’s question history.
+  - Fixed an issue where calls to hosted MCP tools from within the platform could fail because requests were routed back through the MCP server address.
+</Update>
 
 <Update label="November 6 - November 20" tags={["v2.1.4.0"]} rss={{ title: "Agentify v2.1.4.0", description: "Added version management for Skills, Agents, Apps, and terminal apps; advanced semantic tool discovery with terminal integration, Qwen4-Max, configurable Skill import size, HttpMan function calls, and ongoing feedback replies, with 4 bug fixes" }}>
   ## I. Release Overview
